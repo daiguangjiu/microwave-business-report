@@ -3,403 +3,295 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>渔货栈 OPC 供应链平台 · 经营情况汇报（2026 年 9-12 月 · 数据更新版）</title>
+<title>经营情况总体汇报 · 2026 年 9—12 月</title>
 <style>
-  :root{
-    --navy:#12243b; --navy2:#1b3452; --ink:#1f2937; --sub:#5b6b7f;
-    --line:#e2e8f0; --bg:#f4f6fa; --card:#ffffff;
-    --red:#d62828; --red-soft:#fdecec; --green:#1b8a5a; --gold:#b8860b;
-  }
+  :root{--navy:#11263e;--blue:#2f5b8a;--red:#c62828;--ink:#1f2937;--muted:#738296;--line:#e3e8ee;--bg:#f5f7fa;--gold:#d98a1c}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
-    background:var(--bg);color:var(--ink);line-height:1.65;font-size:15px;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px 80px}
-  header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:44px 0 38px;position:relative;overflow:hidden}
-  header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
-  .hd{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
-  .tag{display:inline-block;font-size:12px;letter-spacing:1px;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:3px 12px;color:#cfe0f5;margin-bottom:16px}
-  h1{font-size:29px;font-weight:700;letter-spacing:.5px;margin-bottom:10px}
-  .sub{color:#a9c0dc;font-size:14px}
-  .meta{margin-top:18px;display:flex;gap:26px;flex-wrap:wrap;font-size:13px;color:#cfe0f5}
-  .meta b{color:#fff;font-weight:600}
-  .warn{position:absolute;right:22px;top:44px;font-size:12px;color:#ffd7d7;border:1px solid rgba(255,120,120,.5);border-radius:6px;padding:4px 10px;background:rgba(214,40,40,.15)}
-  .newtag{display:inline-block;font-size:11px;background:var(--red);color:#fff;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-26px 0 30px;position:relative;z-index:2}
-  .kpi{background:#fff;border-radius:12px;padding:18px 18px 16px;box-shadow:0 6px 20px rgba(18,36,59,.08);border-top:3px solid var(--navy2)}
-  .kpi .l{font-size:12px;color:var(--sub);margin-bottom:6px}
-  .kpi .v{font-size:25px;font-weight:700;color:var(--navy);line-height:1.2;white-space:nowrap}
-  .kpi .v small{font-size:13px;font-weight:600}
-  .kpi .d{font-size:12px;color:var(--sub);margin-top:6px}
-  .kpi.hot{border-top-color:var(--red)} .kpi.hot .v{color:var(--red)}
-  .up{color:var(--red)!important;font-weight:700}
-  section{background:var(--card);border-radius:14px;padding:26px 28px;margin-bottom:22px;box-shadow:0 3px 14px rgba(18,36,59,.05)}
-  .sec-h{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
-  .sec-n{background:var(--navy);color:#fff;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none}
-  h2{font-size:20px;font-weight:700;color:var(--navy)}
-  .sec-desc{color:var(--sub);font-size:13px;margin:2px 0 20px 42px}
-  h3{font-size:16px;font-weight:700;color:var(--navy2);margin:24px 0 12px;padding-left:11px;border-left:3px solid var(--red)}
-  p{margin:9px 0;color:#334155}
-  .lead{background:#f8fafc;border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:8px;padding:16px 18px;margin-bottom:18px}
-  .lead b{color:var(--navy)}
-  .tw{overflow-x:auto;margin:12px 0 6px}
-  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
-  th{background:var(--navy2);color:#fff;font-weight:600;padding:10px 12px;text-align:center;white-space:nowrap}
-  td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
-  tbody tr:nth-child(even){background:#fafbfd}
-  tbody tr:hover{background:#f0f5fb}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .page{max-width:1000px;margin:0 auto;padding:0 20px 56px}
+  header{background:var(--navy);color:#fff;padding:30px 0 28px;margin-bottom:-20px}
+  .hd{max-width:1000px;margin:0 auto;padding:0 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .hd .tag{display:inline-block;font-size:11px;letter-spacing:1px;color:#a9c0dc;border:1px solid rgba(255,255,255,.28);border-radius:4px;padding:3px 9px;margin-bottom:10px}
+  .hd h1{font-size:25px;font-weight:700;letter-spacing:.4px}
+  .hd .sub{font-size:12.5px;color:#9fb6d0;margin-top:4px}
+  .hd .date{font-size:12px;color:#c9d9ec;border:1px solid rgba(255,255,255,.28);border-radius:4px;padding:5px 11px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;z-index:1}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 16px;box-shadow:0 4px 14px rgba(17,38,62,.06)}
+  .kpi .top{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}
+  .kpi .top svg{width:15px;height:15px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .kpi .v{font-size:25px;font-weight:700;color:var(--navy);margin:6px 0 2px;letter-spacing:-.3px}
+  .kpi .v em{font-style:normal;font-size:13px;font-weight:600;color:var(--muted);margin-left:3px}
+  .kpi .s{font-size:11.5px;color:var(--muted)}
+  .kpi.hot .v,.kpi.hot .top svg{color:var(--red);stroke:var(--red)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:14px}
+  .ch{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:14px}
+  .ch svg{width:17px;height:17px;fill:none;stroke:var(--blue);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .ch .tag{margin-left:auto;font-size:11px;font-weight:500;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+  svg.chart{width:100%;height:auto;display:block}
+  .months{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .mo{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fcfdff}
+  .mo .t{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+  .mo .t i{width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block}
+  .mo.big{border-color:#f0c9c9;background:#fff8f8} .mo.big .t i{background:var(--red)}
+  .mo .n{font-size:21px;font-weight:700;color:var(--navy);margin:5px 0 1px}
+  .mo.big .n{color:var(--red)}
+  .mo .d{font-size:11px;color:var(--muted)}
+  .wave{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .wv{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fafbfd;position:relative}
+  .wv.up{border-color:#f0c9c9;background:#fff8f8}
+  .wv .ph{font-size:11px;color:var(--muted)}
+  .wv .n{font-size:19px;font-weight:700;color:var(--navy);margin:4px 0 2px}
+  .wv.up .n{color:var(--red)}
+  .wv .d{font-size:11px;color:#64748b}
+  .judge{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .jd{border:1px solid var(--line);border-radius:8px;padding:15px;background:#fafbfd}
+  .jd .h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:8px}
+  .jd .h svg{width:16px;height:16px;fill:none;stroke:var(--red);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .jd .big{font-size:23px;font-weight:700;color:var(--red);line-height:1.2}
+  .jd .big small{font-size:12px;font-weight:600;color:var(--muted);margin-left:4px}
+  .jd .ev{font-size:12px;color:#556478;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+  .funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .fn{border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center;background:#fcfdff;position:relative}
+  .fn:not(:last-child)::after{content:"›";position:absolute;right:-10px;top:50%;transform:translateY(-50%);z-index:2;color:var(--muted);font-size:22px;font-weight:300}
+  .fn .t{font-size:12px;color:var(--muted)}
+  .fn .n{font-size:26px;font-weight:700;color:var(--navy);margin:4px 0 2px}
+  .fn .n em{font-style:normal;font-size:12px;color:var(--muted);font-weight:600;margin-left:2px}
+  .fn .p{height:5px;border-radius:3px;background:#e9eef4;margin-top:8px;overflow:hidden}
+  .fn .p i{display:block;height:100%;background:var(--blue)}
+  .fn:last-child{border-color:#f0c9c9;background:#fff8f8}
+  .fn:last-child .n{color:var(--red)} .fn:last-child .p i{background:var(--red)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:center;white-space:nowrap}
+  th{background:var(--navy);color:#fff;font-weight:600}
   td.l,th.l{text-align:left}
-  .tot{background:#eef3f9!important;font-weight:700;color:var(--navy)}
-  .dim{background:#f3f4f6!important;color:#9aa5b1;text-decoration:line-through}
+  tr:nth-child(even) td{background:#fafbfd}
+  tr.tot td{background:#eef3f9!important;font-weight:700;color:var(--navy)}
   .hl{color:var(--red);font-weight:700}
-  .chart{background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:18px 16px 10px;margin:14px 0}
-  .chart-t{font-size:13px;font-weight:700;color:var(--navy2);margin-bottom:4px}
-  .chart-s{font-size:11px;color:var(--sub);margin-bottom:10px}
-  svg{display:block;width:100%;height:auto;overflow:visible}
-  .gl{stroke:#e8edf3;stroke-width:1}
-  .ax{fill:#8a97a8;font-size:10px}
-  .bl{fill:#334155;font-size:10px}
-  .bv{fill:var(--navy);font-size:10px;font-weight:700}
-  .jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
-  .j{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff}
-  .j .jt{font-size:14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;margin-bottom:9px}
-  .j .dot{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none}
-  .j p{font-size:13px;color:#475569;line-height:1.7}
-  .j .ev{font-size:12px;color:var(--navy2);background:#f1f6fb;border-radius:6px;padding:8px 10px;margin-top:10px}
-  .wave{display:flex;align-items:stretch;gap:0;margin:16px 0;flex-wrap:wrap}
-  .wf{flex:1;min-width:150px;background:#f8fafc;border:1px solid var(--line);padding:14px 14px}
-  .wf:first-child{border-radius:10px 0 0 10px} .wf:last-child{border-radius:0 10px 10px 0}
-  .wf .ph{font-size:11px;color:var(--sub)}
-  .wf .num{font-size:19px;font-weight:700;color:var(--navy);margin:3px 0}
-  .wf .num small{font-size:12px}
-  .wf.rise .num{color:var(--red)}
-  .wf .note{font-size:11.5px;color:#64748b}
-  .dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
-  .dc{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:14px;text-align:center}
-  .dc .n{font-size:23px;font-weight:700;color:var(--navy)}
-  .dc .n.red{color:var(--red)}
-  .dc .n.green{color:var(--green)}
-  .dc .t{font-size:12px;color:var(--sub);margin-top:3px}
-  .bar-wrap{background:#eef2f7;border-radius:8px;height:26px;overflow:hidden;display:flex;margin:12px 0 4px;font-size:11px;font-weight:700;color:#fff}
-  .bar-wrap span{display:flex;align-items:center;justify-content:center;height:100%;white-space:nowrap}
-  .lg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:8px}
-  .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-  .est{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
-  .eb{border-radius:12px;padding:22px;color:#fff}
-  .eb.sales{background:linear-gradient(135deg,#1b3452,#284b73)}
-  .eb.profit{background:linear-gradient(135deg,#b32020,#d62828)}
-  .eb .t{font-size:13px;opacity:.9}
-  .eb .v{font-size:30px;font-weight:700;margin:6px 0 2px}
-  .eb .r{font-size:13px;opacity:.85}
-  .note-box{background:#fff8e8;border:1px solid #f0dca0;border-radius:8px;padding:13px 16px;font-size:13px;color:#7a5b12;margin-top:14px}
-  .info-box{background:#eef6f2;border:1px solid #bfe0cf;border-radius:8px;padding:13px 16px;font-size:13px;color:#1b6b47;margin-top:14px}
-  footer{text-align:center;color:#94a3b8;font-size:12px;padding:26px 0 10px;line-height:1.9}
-  .fine{font-size:12px;color:var(--sub);margin-top:10px}
-  @media(max-width:760px){
-    .kpis,.dgrid{grid-template-columns:repeat(2,1fr)}
-    .jgrid,.est{grid-template-columns:1fr}
-    header{padding-bottom:56px}
-    .warn{position:static;display:inline-block;margin-top:14px}
-    h1{font-size:23px}
-  }
+  .mini{display:inline-block;width:56px;height:7px;background:#e9eef4;border-radius:4px;overflow:hidden;vertical-align:-1px;margin-right:6px}
+  .mini i{display:block;height:100%;background:var(--red)}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .fc{border:1px solid var(--line);border-radius:8px;padding:13px 15px;background:#fafbfd}
+  .fc .t{font-size:12px;color:var(--muted)}
+  .fc .n{font-size:21px;font-weight:700;color:var(--navy);margin:3px 0}
+  .fc .n.r{color:var(--red)}
+  .fc .d{font-size:11.5px;color:#64748b}
+  .est{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .eb{border-radius:10px;padding:22px;color:#fff}
+  .eb.a{background:linear-gradient(135deg,#1b3452,#2f5b8a)}
+  .eb.b{background:linear-gradient(135deg,#a51d1d,#d62828)}
+  .eb .t{font-size:12.5px;opacity:.9;display:flex;align-items:center;gap:7px}
+  .eb .t svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.8}
+  .eb .v{font-size:32px;font-weight:700;margin:8px 0 3px}
+  .eb .s{font-size:12px;opacity:.85}
+  .bar{height:26px;border-radius:5px;background:#eef2f6;display:flex;overflow:hidden;margin:14px 0 6px;font-size:11.5px;font-weight:700;color:#fff}
+  .bar span{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+  .b1{background:var(--navy)} .b2{background:var(--gold)}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .funds{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .fd{border:1px solid var(--line);border-radius:9px;padding:16px;background:#fcfdff}
+  .fd .h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:10px}
+  .fd .h svg{width:16px;height:16px;fill:none;stroke:var(--blue);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .fd .v{font-size:27px;font-weight:700;color:var(--red);margin-bottom:10px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+  .row b{font-weight:700;color:var(--navy)}
+  .row.tbd b{color:#9aa5b1;font-weight:500}
+  .total{background:var(--navy);color:#fff;border-radius:9px;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .total .l{font-size:13px;color:#a9c0dc}
+  .total .n{font-size:27px;font-weight:700}
+  .total .s{font-size:12px;color:#a9c0dc}
+  footer{text-align:center;font-size:11px;color:#94a3b8;margin-top:20px;line-height:1.8}
+  @media(max-width:760px){.kpis,.funnel,.months,.wave,.judge,.facts,.est,.funds,.grid2{grid-template-columns:1fr 1fr}.judge,.facts,.funds,.est{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="hd">
-    <span class="tag">内部经营材料 · 约谈汇报 · 数据更新版</span>
-    <div class="warn">内部资料 · 请勿外传</div>
-    <h1>渔货栈 OPC 供应链平台 · 经营情况汇报</h1>
-    <div class="sub">数据总览与趋势分析 · 2026 年 9 月 — 12 月<span class="newtag">本次更新</span></div>
-    <div class="meta">
-      <span>数据截止 <b>2026-12-22</b></span>
-      <span>经营周期 <b>自 2026-09-22 起</b></span>
-      <span>数据来源 <b>渔枢系统 数据总览/驾驶舱 + 渔集 WMS 批次台账</b></span>
-    </div>
+<header><div class="hd">
+  <div>
+    <span class="tag">内部约谈汇报 · 总体业务</span>
+    <h1>经营情况总体汇报</h1>
+    <div class="sub">2026 年 9 月 — 12 月 · 吃货批次处置 · 未来资金预期</div>
   </div>
-</header>
+  <div class="date">数据截止 2026-12-22</div>
+</div></header>
 
-<div class="wrap">
+<div class="page">
 
   <div class="kpis">
-    <div class="kpi"><div class="l">累计销售 GMV</div><div class="v">¥20.96<small>万</small></div><div class="d">1,022 单 · 客单价 ¥208.68</div></div>
-    <div class="kpi"><div class="l">实际销售额（剔除退款）</div><div class="v">¥16.62<small>万</small></div><div class="d">退款 184 笔 / ¥43,396</div></div>
-    <div class="kpi"><div class="l">累计毛利</div><div class="v">¥2.41<small>万</small></div><div class="d">综合毛利率约 11.5%</div></div>
-    <div class="kpi hot"><div class="l">12 月经营日均销售额</div><div class="v">¥4,413</div><div class="d">较 10 月 <span class="up">+205%</span> · 近 9 天 ¥7,447</div></div>
+    <div class="kpi"><div class="top"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>累计销售 GMV</div><div class="v">¥20.96<em>万</em></div><div class="s">1,022 单 · 客单价 ¥208.68</div></div>
+    <div class="kpi"><div class="top"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>实际销售额</div><div class="v">¥16.62<em>万</em></div><div class="s">退款 184 笔 / ¥43,396</div></div>
+    <div class="kpi"><div class="top"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>吃货建档入库</div><div class="v">2,849<em>台</em></div><div class="s">5 个批次 · 已售 377 台</div></div>
+    <div class="kpi hot"><div class="top"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-7"/></svg>12 月经营日均</div><div class="v">¥4,413</div><div class="s">较 10 月 +205% · 近 9 天 ¥7,447</div></div>
   </div>
 
-  <section>
-    <div class="sec-h"><span class="sec-n">◆</span><h2>核心结论</h2></div>
-    <div class="sec-desc">先给判断，后附数据与事例。本次按最新系统数据重算，并新增货物处置口径调整与微波炉专项分析。</div>
-    <div class="lead">
-      <p>项目自 <b>2026 年 9 月 22 日</b>开出首单，三个月累计实现销售 GMV <b>¥20.96 万</b>、实际销售 <b>¥16.62 万</b>、毛利 <b>约 ¥2.41 万</b>。经营节奏走过"<b>9 月底起步冲高 → 国庆假期回落震荡 → 节后修复 → 11 月盘整 → 12 月放量</b>"的完整曲线。当前销售金额<b>已趋稳于高位</b>（12 月中旬以来日均 ¥7,447），较起步期<b>大幅提升约 3 倍</b>；叠加年货节节点与大批量待检货源释放，后续<b>具备持续放量基础</b>。</p>
+  <!-- 1 经营走势 -->
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>月度销售走势<span class="tag">单位：元 · 12 月截至 22 日</span></div>
+    <div class="grid2">
+      <svg class="chart" viewBox="0 0 520 225" id="cMonth"></svg>
+      <div class="months">
+        <div class="mo"><div class="t"><i></i>9 月（9/22 起）</div><div class="n">¥1.98 万</div><div class="d">87 单 · 日均 ¥2,480</div></div>
+        <div class="mo"><div class="t"><i></i>10 月</div><div class="n">¥4.49 万</div><div class="d">261 单 · 日均 ¥1,448</div></div>
+        <div class="mo"><div class="t"><i></i>11 月</div><div class="n">¥4.78 万</div><div class="d">170 单 · 日均 ¥1,708</div></div>
+        <div class="mo big"><div class="t"><i></i>12 月（22 天）</div><div class="n">¥9.71 万</div><div class="d">504 单 · 日均 ¥4,413</div></div>
+      </div>
     </div>
-    <p>① <b>经营情况</b>：9-12 月销售额 ¥1.98 万 → ¥4.49 万 → ¥4.78 万 → ¥9.71 万（12 月仅 22 天），12 月单月已相当于前三个月总和的 <span class="hl">81%</span>。</p>
-    <p>② <b>货物处置（口径调整）</b>：剔除一件代发批次后，真正"吃进货"盘子为 <b>2,671 台</b>，已售 502 台、动销率 <span class="hl">18.8%</span>（全口径 7.5%）；预计 1 月初累计处置达 <span class="hl">29%–35%</span>。</p>
-    <p>③ <b>微波炉专项</b>：350 单、成交销售 ¥6.40 万、毛利 ¥0.94 万（毛利率 14.8%），12 月单月 278 单为 10 月的 40 倍，是绝对主力爆品。<span class="newtag">新增</span></p>
-    <p>④ <b>1 月估算</b>：预计 1 月销售额约 <span class="hl">¥17–19 万</span>，毛利约 <span class="hl">¥2.2–2.7 万</span>。</p>
-  </section>
+    <div class="legend"><span>12 月 22 天销售额 = 前三个月总和的 <b style="color:var(--red)">81%</b> · 单月峰值 12/18 ¥10,646</span></div>
+  </div>
 
-  <!-- 板块一 -->
-  <section>
-    <div class="sec-h"><span class="sec-n">1</span><h2>经营情况体现</h2></div>
-    <div class="sec-desc">总数据 + 趋势两条线，逐月拆解 9 / 10 / 11 / 12 月，并用具体事例讲清波动、趋稳、提升与向好。</div>
-
-    <h3>1.1　月度经营对比</h3>
-    <div class="tw">
-      <table>
-        <thead><tr><th class="l">月份</th><th>有单天数</th><th>订单数</th><th>销售额</th><th>经营日均</th><th>件单价</th><th>单月峰值日</th></tr></thead>
-        <tbody>
-          <tr><td class="l">9 月（9/22 起）</td><td>8</td><td>87</td><td>¥19,842</td><td>¥2,480</td><td>¥228.07</td><td>9/28　¥5,206</td></tr>
-          <tr><td class="l">10 月</td><td>31</td><td>261</td><td>¥44,889</td><td>¥1,448</td><td>¥171.99</td><td>10/9　¥3,867</td></tr>
-          <tr><td class="l">11 月</td><td>28</td><td>170</td><td>¥47,833</td><td>¥1,708</td><td>¥281.37</td><td>11/7　¥6,516</td></tr>
-          <tr class="tot"><td class="l">12 月（至 12/22）</td><td>22</td><td>504</td><td class="hl">¥97,082</td><td class="hl">¥4,413</td><td>¥190.36</td><td>12/18　¥10,646</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fine">说明：9 月仅 8 天有单（9/22 起），11 月有 2 天无单；"经营日均"= 当月销售额 ÷ 有单天数。12 月为不完整月（截至 22 日）。本次数据较上版有更新（如 10 月由 ¥46,715 调整为 ¥44,889）。</p>
-
-    <div class="chart">
-      <div class="chart-t">月度销售额对比（12 月为截至 22 日数据）</div>
-      <div class="chart-s">单位：元；9 月仅统计 9/22 起，12 月未含 12/23–12/31</div>
-      <svg viewBox="0 0 900 250" id="chartMonth"></svg>
-    </div>
-
-    <h3>1.2　起步波动：9 月底 → 10 月初</h3>
-    <p>经营启动期呈现典型"<b>冲高—回落—修复</b>"波动，具体节点如下：</p>
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>起步波动：9 月底 → 10 月初</div>
     <div class="wave">
-      <div class="wf rise"><div class="ph">9/28　启动冲高</div><div class="num">¥5,206 <small>21 单</small></div><div class="note">9 月单日峰值，开售第二周即冲高</div></div>
-      <div class="wf"><div class="ph">9/30　月末回落</div><div class="num">¥1,244 <small>6 单</small></div><div class="note">较峰值回落 76%</div></div>
-      <div class="wf"><div class="ph">10/1–10/7　假期震荡</div><div class="num">¥456–2,065</div><div class="note">10/7 探底 ¥456，7 天低位区间波动</div></div>
-      <div class="wf rise"><div class="ph">10/8–10/9　节后修复</div><div class="num">¥3,755 / 3,867</div><div class="note">假期结束即反弹，回到 3,800+ 平台</div></div>
+      <div class="wv up"><div class="ph">9/28　开售冲高</div><div class="n">¥5,206</div><div class="d">21 单 · 9 月峰值</div></div>
+      <div class="wv"><div class="ph">9/30　月末回落</div><div class="n">¥1,244</div><div class="d">6 单 · 较峰值 −76%</div></div>
+      <div class="wv"><div class="ph">10/1–10/7　假期探底</div><div class="n">¥456</div><div class="d">10/7 低点 · 7 天低位震荡</div></div>
+      <div class="wv up"><div class="ph">10/8–10/9　节后修复</div><div class="n">¥3,867</div><div class="d">假期结束即回到 3,800+</div></div>
     </div>
-    <div class="chart">
-      <div class="chart-t">9/22 – 10/13 每日销售额走势</div>
-      <div class="chart-s">可见 9/28 冲高、国庆假期回落、10/8 起反弹的完整波动</div>
-      <svg viewBox="0 0 900 220" id="chartWave"></svg>
+    <svg class="chart" viewBox="0 0 900 175" id="cWave" style="margin-top:12px"></svg>
+  </div>
+
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>三个经营判断</div>
+    <div class="judge">
+      <div class="jd"><div class="h"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/></svg>销售金额趋稳</div><div class="big">¥7,447<small>近 9 天日均</small></div><div class="ev">12/16–12/19 连续 4 天破 8,000；12/18 达 ¥10,646</div></div>
+      <div class="jd"><div class="h"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>较过去大幅提升</div><div class="big">3.05<small>倍于 10 月日均</small></div><div class="ev">12/18 单日 62 单，是 9 月峰值日的 2 倍；近 9 天为 10 月的 5.1 倍</div></div>
+      <div class="jd"><div class="h"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>后续继续向好</div><div class="big">33–35<small>单/日（12 月末）</small></div><div class="ev">月初 7–12 单；12/25–1/20 年货节已上线，待检大货待释放</div></div>
     </div>
+  </div>
 
-    <h3>1.3　三大判断（附具体事例）</h3>
-    <div class="jgrid">
-      <div class="j">
-        <div class="jt"><span class="dot"></span>目前销售金额趋稳</div>
-        <p>12 月中旬以来连续 9 天稳定在高位，波动区间明显收窄，日均 ¥7,447。</p>
-        <div class="ev">事例：12/14–12/22 依次为 ¥6,946 / 7,378 / 9,036 / 8,936 / 10,646 / 8,211 / 2,922 / 5,881 / 5,752，其中 <b>12/16–12/19 连续 4 天突破 8,000</b>。</div>
-      </div>
-      <div class="j">
-        <div class="jt"><span class="dot"></span>较过去大幅提升</div>
-        <p>12 月经营日均 ¥4,413，是 10 月的 3.05 倍、11 月的 2.58 倍；近 9 天日均更是 10 月的 5.1 倍。</p>
-        <div class="ev">事例：<b>12/18 单日 62 单 ¥10,646</b>，是 9 月峰值日（9/28 ¥5,206）的 2 倍；12 月 22 天销售额已达前三个月总和的 <b>81%</b>。</div>
-      </div>
-      <div class="j">
-        <div class="jt"><span class="dot"></span>未来情况越来越好</div>
-        <p>单量持续爬坡、节点与货源同步就位，具备继续放量基础。</p>
-        <div class="ev">事例：12 月日单量从月初 7–12 单提升至月末 33–35 单；<b>12/25–1/20 年货节</b>节点已上线；业绩看板 12/18 已达日目标 86.6%。</div>
-      </div>
+  <!-- 2 吃货批次 -->
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>吃货批次全链路<span class="tag">仅 2610-03 / 2611-02 / 2611-07 / 2612-01 / 2612-08</span></div>
+    <div class="funnel">
+      <div class="fn"><div class="t">建档入库</div><div class="n">2,849<em>台</em></div><div class="p"><i style="width:100%"></i></div></div>
+      <div class="fn"><div class="t">整备评级（累计）</div><div class="n">603<em>台</em></div><div class="p"><i style="width:21.2%"></i></div></div>
+      <div class="fn"><div class="t">当前可售上架</div><div class="n">276<em>台</em></div><div class="p"><i style="width:9.7%"></i></div></div>
+      <div class="fn"><div class="t">累计销售动销</div><div class="n">377<em>台</em></div><div class="p"><i style="width:13.2%"></i></div></div>
     </div>
-    <p><b>爆品支撑：</b>微波炉品类为绝对主力——"美的/格兰仕/海尔/松下随机发货"单品 127 单 ¥24,719 居 TOP1，叠加格兰仕微波炉 56 单 ¥10,114、美的微波炉 38 单 ¥6,857、格兰仕白色 20 升 57 单 ¥10,132，四款合计贡献约 ¥5.2 万，占累计销售额约 25%。详见第 4 节微波炉专项分析。</p>
-  </section>
-
-  <!-- 板块二 -->
-  <section>
-    <div class="sec-h"><span class="sec-n">2</span><h2>货物处置情况（剔除一件代发口径）<span class="newtag">口径调整</span></h2></div>
-    <div class="sec-desc">渔集 WMS 共 14 个批次。按供应商性质剔除一件代发批次（不经手库存、无分拣整修），只统计真正"吃进货"的处置情况。</div>
-
-    <div class="info-box">
-      <b>口径说明：</b>一件代发批次 = 2610-03（京东二手家电用）、2611-05（plan butter）、2611-06（美的烤火桌），合计 5,899 台（占全口径 69%）。这些货由供应商直接发货，公司不吃进库存、不做分拣整修，故从处置统计中剔除。剔除后剩余 11 个批次、2,671 台为自营吃进货。
-    </div>
-
-    <h3>2.1　两种口径对比</h3>
-    <div class="tw">
+    <div class="tw" style="overflow-x:auto;margin-top:16px">
       <table>
-        <thead><tr><th class="l">口径</th><th>总台数</th><th>已售</th><th>待检</th><th>可售/已锁</th><th>可分配</th><th>动销率</th></tr></thead>
+        <thead><tr><th class="l">批次</th><th class="l">供应商</th><th>建档入库</th><th>整备评级</th><th>当前可售</th><th>销售动销</th><th>动销率</th></tr></thead>
         <tbody>
-          <tr class="dim"><td class="l">全口径（含一件代发）</td><td>8,570</td><td>646</td><td>7,460</td><td>298</td><td>160</td><td>7.5%</td></tr>
-          <tr class="tot"><td class="l">剔除一件代发后（吃进货）</td><td>2,671</td><td class="hl">502</td><td>1,924</td><td>84</td><td>160</td><td class="hl">18.8%</td></tr>
+          <tr><td class="l">2610-03</td><td class="l">京东二手家电用</td><td>890</td><td>318</td><td>214</td><td>144</td><td><span class="mini"><i style="width:16.2%"></i></span>16.2%</td></tr>
+          <tr><td class="l">2611-02</td><td class="l">嘉定微波炉（卢总）</td><td>99</td><td>94</td><td>19</td><td class="hl">85</td><td><span class="mini"><i style="width:85.9%"></i></span><span class="hl">85.9%</span></td></tr>
+          <tr><td class="l">2611-07</td><td class="l">微波炉江苏泰州严总</td><td>99</td><td>94</td><td>15</td><td class="hl">78</td><td><span class="mini"><i style="width:78.8%"></i></span><span class="hl">78.8%</span></td></tr>
+          <tr><td class="l">2612-01</td><td class="l">高总安徽六安</td><td>350</td><td>97</td><td>28</td><td>70</td><td><span class="mini"><i style="width:20%"></i></span>20.0%</td></tr>
+          <tr><td class="l">2612-08</td><td class="l">湖南秀恒</td><td class="hl">1,411</td><td>0</td><td>0</td><td>0</td><td><span class="mini"><i style="width:0%"></i></span>待检</td></tr>
+          <tr class="tot"><td class="l">合计</td><td class="l">5 个吃货批次</td><td>2,849</td><td>603</td><td>276</td><td class="hl">377</td><td>13.2%</td></tr>
         </tbody>
       </table>
     </div>
-    <p>剔除后真实动销率由 7.5% 提升至 <b>18.8%</b>，处置进度明显好于全口径表象——未售主体（1,924 台待检）主要是 12 月新采的 2612-08（湖南秀恒 1,411 台）等大货，尚在检验上架，属于后续储备弹药而非滞销。</p>
-
-    <div class="dgrid">
-      <div class="dc"><div class="n">2,671</div><div class="t">吃进货总台数</div></div>
-      <div class="dc"><div class="n red">502</div><div class="t">已售（动销率 18.8%）</div></div>
-      <div class="dc"><div class="n">244</div><div class="t">可售62+已锁22+可分配160</div></div>
-      <div class="dc"><div class="n">1,924</div><div class="t">待检（后续弹药）</div></div>
+    <svg class="chart" viewBox="0 0 900 210" id="cBatch" style="margin-top:14px"></svg>
+    <div class="facts">
+      <div class="fc"><div class="t">已接近出清</div><div class="n r">85.9% / 78.8%</div><div class="d">2611-02、2611-07 建档 198 台，已售 163 台</div></div>
+      <div class="fc"><div class="t">主力待释放</div><div class="n">1,411 台</div><div class="d">2612-08（湖南秀恒）12/18 入库，全部待检</div></div>
+      <div class="fc"><div class="t">1 月初处置预期</div><div class="n r">657–797 台</div><div class="d">按日均 20–30 台 ×14 天，动销率至 23%–28%</div></div>
     </div>
+  </div>
 
-    <h3>2.2　批次处置明细（已剔除一件代发）</h3>
-    <div class="tw">
-      <table>
-        <thead><tr><th class="l">批次</th><th class="l">供应商</th><th>总台数</th><th>待检</th><th>可售</th><th>已锁</th><th>已售</th><th>可分配</th><th>已售率</th></tr></thead>
-        <tbody>
-          <tr><td class="l">2610-03</td><td class="l">京东二手家电</td><td colspan="7" style="color:#9aa5b1">一件代发 · 已剔除</td></tr>
-          <tr><td class="l">2611-05</td><td class="l">plan butter</td><td colspan="7" style="color:#9aa5b1">一件代发 · 已剔除</td></tr>
-          <tr><td class="l">2611-06</td><td class="l">美的烤火桌</td><td colspan="7" style="color:#9aa5b1">一件代发 · 已剔除</td></tr>
-          <tr><td class="l">2610-03→</td><td class="l">—</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>100%</td></tr>
-          <tr><td class="l">2611-02</td><td class="l">嘉定微波炉（卢总）</td><td>110</td><td>6</td><td>19</td><td>0</td><td>85</td><td>0</td><td class="hl">77.3%</td></tr>
-          <tr><td class="l">2611-07</td><td class="l">微波炉江苏泰州严总</td><td>100</td><td>6</td><td>15</td><td>0</td><td>78</td><td>0</td><td class="hl">78.0%</td></tr>
-          <tr><td class="l">2612-01</td><td class="l">高总安徽六安</td><td>351</td><td>253</td><td>28</td><td>0</td><td>70</td><td>0</td><td>19.9%</td></tr>
-          <tr><td class="l">2612-04</td><td class="l">深库存虚拟仓</td><td>99</td><td>0</td><td>0</td><td>3</td><td>35</td><td>61</td><td>35.4%</td></tr>
-          <tr><td class="l">2612-06</td><td class="l">深库存虚拟仓</td><td>150</td><td>0</td><td>0</td><td>14</td><td>37</td><td>99</td><td>24.7%</td></tr>
-          <tr><td class="l">2612-07</td><td class="l">深库存供应商</td><td>200</td><td>0</td><td>0</td><td>5</td><td>195</td><td>0</td><td class="hl">97.5%</td></tr>
-          <tr><td class="l">2612-08</td><td class="l">湖南秀恒</td><td>1,411</td><td>1,411</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr>
-          <tr><td class="l">其余 4 小批次</td><td class="l">闲鱼买手/深库存等</td><td>249</td><td>248</td><td>0</td><td>0</td><td>1</td><td>0</td><td>—</td></tr>
-          <tr class="tot"><td class="l">合计（吃进货）</td><td class="l">—</td><td>2,671</td><td>1,924</td><td>62</td><td>22</td><td>502</td><td>160</td><td>18.8%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fine">早期批次 2612-07（97.5%）、2611-07（78%）、2611-02（77.3%）已接近出清；2612-08（湖南秀恒 1,411 台）为 12/18 新入库、尚待检验，是 1 月待释放主力。注：2610-03→ 为原批次号下 1 台零星已售记录，单列于表末。</p>
-
-    <h3>2.3　处置预期（1 月初）</h3>
-    <p>按 12 月中旬以来日均约 20–30 台的自营吃进货处置节奏，测算到 1 月初（约 2 周）：</p>
-    <div class="jgrid">
-      <div class="j">
-        <div class="jt"><span class="dot"></span>当前处置进度</div>
-        <p>吃进货已售 502 台，动销率 <b>18.8%</b>；可售/可分配 244 台可随时承接订单。</p>
-      </div>
-      <div class="j">
-        <div class="jt"><span class="dot"></span>1 月初预期</div>
-        <p>按日均 20–30 台 ×14 天，新增 280–420 台，累计处置 <b>782–922 台</b>，动销率提升至 <b>29%–35%</b>。</p>
-      </div>
-      <div class="j">
-        <div class="jt"><span class="dot"></span>关键放量前提</div>
-        <p>2612-08（1,411 台）完成检验上架后，可处置规模显著扩大，决定 1 月能否触及预期上限。</p>
-      </div>
-    </div>
-    <div class="note-box">口径说明："处置"指吃进货实现销售（已售）。以上为按当前经营速度的测算区间，非承诺值；检验上架节奏是主要变量。</div>
-  </section>
-
-  <!-- 板块三：微波炉专项 -->
-  <section>
-    <div class="sec-h"><span class="sec-n">3</span><h2>微波炉批次专项分析<span class="newtag">新增</span></h2></div>
-    <div class="sec-desc">从采购批次、成本结构、销售趋势三个维度，单独拆解微波炉品类——当前第一大主力品类。</div>
-
-    <h3>3.1　微波炉采购批次与成本结构</h3>
-    <p>微波炉货源来自 3 个自营采购批次，合计 <b>561 台</b>，已售 233 台、动销率 <b>41.5%</b>（显著高于吃进货整体 18.8%）：</p>
-    <div class="tw">
-      <table>
-        <thead><tr><th class="l">批次</th><th class="l">供应商</th><th>总台数</th><th>待检</th><th>可售</th><th>已售</th><th>已售率</th><th>单台进货价</th><th>渔货价</th><th>建议售价</th></tr></thead>
-        <tbody>
-          <tr><td class="l">2611-02</td><td class="l">嘉定微波炉（卢总）</td><td>110</td><td>6</td><td>19</td><td>85</td><td class="hl">77.3%</td><td>¥96.20</td><td>¥179</td><td>¥189–199</td></tr>
-          <tr><td class="l">2611-07</td><td class="l">微波炉江苏泰州严总</td><td>100</td><td>6</td><td>15</td><td>78</td><td class="hl">78.0%</td><td>¥103.94</td><td>¥159–169</td><td>¥189–199</td></tr>
-          <tr><td class="l">2612-01</td><td class="l">高总安徽六安</td><td>351</td><td>253</td><td>28</td><td>70</td><td>19.9%</td><td>¥98.80</td><td>¥149</td><td>¥179</td></tr>
-          <tr class="tot"><td class="l">合计/加权</td><td class="l">—</td><td>561</td><td>265</td><td>62</td><td>233</td><td>41.5%</td><td>≈¥99</td><td>¥149–179</td><td>¥179–199</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="fine">成本结构：单台进货价约 ¥96–104，渔货价 ¥149–179、建议售价 ¥179–199，单台毛利空间约 ¥50–80（毛利率约 25%–40%）。2612-01 为 12/9 到仓的 350 台二手微波炉，253 台仍待检，是 1 月主要释放批次。</p>
-
-    <h3>3.2　微波炉销售趋势（按成交价口径）</h3>
-    <div class="tw">
-      <table>
-        <thead><tr><th class="l">月份</th><th>订单数</th><th>件数</th><th>成交销售额</th><th>采购成本</th><th>毛利</th><th>毛利率</th><th>退款</th></tr></thead>
-        <tbody>
-          <tr><td class="l">10 月</td><td>7</td><td>7</td><td>¥1,301</td><td>¥1,043</td><td>¥463</td><td>35.6%</td><td>¥205</td></tr>
-          <tr><td class="l">11 月</td><td>65</td><td>65</td><td>¥11,619</td><td>¥10,245</td><td>¥1,843</td><td>15.9%</td><td>¥2,190</td></tr>
-          <tr class="tot"><td class="l">12 月（至 22 日）</td><td class="hl">278</td><td>280</td><td class="hl">¥51,057</td><td>¥42,347</td><td class="hl">¥7,130</td><td>14.0%</td><td>¥9,037</td></tr>
-          <tr class="tot"><td class="l">合计</td><td>350</td><td>352</td><td>¥63,977</td><td>¥53,635</td><td>¥9,437</td><td>14.8%</td><td>¥11,432</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="chart">
-      <div class="chart-t">微波炉月度成交销售额趋势</div>
-      <div class="chart-s">10 月起步 → 11 月放量 → 12 月爆发，单量增长 40 倍</div>
-      <svg viewBox="0 0 900 230" id="chartWbl"></svg>
-    </div>
-    <p><b>趋势解读：</b>微波炉订单从 10 月 7 单 → 11 月 65 单 → 12 月 278 单，12 月单月成交销售额 ¥51,057 是前两月总和（¥12,920）的 <b>3.95 倍</b>。毛利率从 10 月 35.6% 回落至 12 月 14.0%，主要因走量期定价更激进、叠加退款上升；但绝对毛利额从 ¥463 增至 ¥7,130（<b>15 倍</b>），规模效应显著。</p>
-
-    <h3>3.3　微波炉 TOP 商品</h3>
-    <div class="tw">
-      <table>
-        <thead><tr><th class="l">商品</th><th>订单数</th><th>销售额(GMV)</th><th>毛利</th><th class="l">定位</th></tr></thead>
-        <tbody>
-          <tr><td class="l">美的/格兰仕/海尔/松下 微波炉随机发货</td><td>127</td><td>¥24,719</td><td>¥3,451</td><td class="l">爆款主力</td></tr>
-          <tr><td class="l">格兰仕微波炉</td><td>56</td><td>¥10,114</td><td>¥1,845</td><td class="l">第二梯队</td></tr>
-          <tr><td class="l">美的微波炉</td><td>38</td><td>¥6,857</td><td>¥1,082</td><td class="l">第二梯队</td></tr>
-          <tr><td class="l">格兰仕 20 升机械转盘（随机发货）</td><td>57</td><td>¥10,132</td><td>¥1,101</td><td class="l">第二梯队</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="info-box"><b>小结：</b>微波炉是"低进价（约 ¥99）、稳售价（¥149–199）、高周转"的典型吃进货模型——动销率 41.5% 远超整体，12 月单月贡献毛利 ¥7,130。2612-01 批次 253 台待检货是 1 月放量的关键增量。</div>
-  </section>
-
-  <!-- 板块四 -->
-  <section>
-    <div class="sec-h"><span class="sec-n">4</span><h2>1 月销售与毛利估算</h2></div>
-    <div class="sec-desc">以近期实际经营状态为基准，给出 1 月销售额与毛利的区间估计。</div>
-
-    <h3>4.1　估算依据</h3>
-    <p>以三种日均口径外推至 1 月（31 天），并参考年货节节点与货源释放因素：</p>
-    <div class="tw">
-      <table>
-        <thead><tr><th class="l">情景</th><th class="l">日均基准</th><th>日均销售额</th><th>1 月销售额估算</th><th>毛利率假设</th><th>1 月毛利估算</th></tr></thead>
-        <tbody>
-          <tr><td class="l">保守</td><td class="l">12 月全月日均</td><td>¥4,413</td><td>¥13.7 万</td><td>13%</td><td>¥1.8 万</td></tr>
-          <tr class="tot"><td class="l">中性（推荐）</td><td class="l">12 月近 14 天日均</td><td>¥5,506</td><td>¥17.1 万</td><td>13%–16%</td><td class="hl">¥2.2–2.7 万</td></tr>
-          <tr><td class="l">积极</td><td class="l">12 月近 9 天日均</td><td>¥7,447</td><td>¥23.1 万</td><td>13%–16%</td><td>¥3.0–3.7 万</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>4.2　估算结论</h3>
+  <!-- 3 一月预期 -->
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-7"/></svg>1 月销售与毛利预期<span class="tag">含微波炉单项放量，单项另见专项汇报</span></div>
     <div class="est">
-      <div class="eb sales"><div class="t">1 月销售额预计</div><div class="v">¥17–19 万</div><div class="r">中性基准 ¥17.1 万；日均 ¥5,500 左右</div></div>
-      <div class="eb profit"><div class="t">1 月毛利预计</div><div class="v">¥2.2–2.7 万</div><div class="r">按综合毛利率 13%–16% 测算</div></div>
+      <div class="eb a"><div class="t"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/></svg>1 月销售额</div><div class="v">¥23–36 万</div><div class="s">12 月 22 天实际 ¥9.71 万 · 约 2.4–3.7 倍</div></div>
+      <div class="eb b"><div class="t"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>1 月毛利</div><div class="v">¥8.0–13.2 万</div><div class="s">按自营综合成本口径测算</div></div>
     </div>
-    <p>若待检大货（2612-08 等）在 1 月顺利释放、并延续 12 月下旬日均 7,000+ 的水平，销售额有望接近积极情景（¥23 万左右）；上述估算基于当前经营状态与历史毛利率，仅作经营参考。</p>
-    <div class="note-box">说明：本页只呈现销售额与毛利的量化估计，不含费用、成本分摊或损益结论；实际结果以经营发生为准。</div>
-  </section>
+    <div class="bar"><span class="b1" style="width:27%">12 月 ¥9.71 万</span><span class="b2" style="width:73%">1 月预期增量 ¥13–26 万</span></div>
+    <div class="legend"><span>释放节奏取决于 2612-08（1,411 台）与 2612-01（253 台）的检验上架进度</span></div>
+  </div>
 
-  <!-- 口径 -->
-  <section>
-    <div class="sec-h"><span class="sec-n">i</span><h2>数据口径与来源</h2></div>
-    <p class="fine">· 总数据、GMV、退款、毛利：渔枢系统「数据总览」「管理驾驶舱」，区间 2026-09-22 至 2026-12-22（本次为更新后数据）。</p>
-    <p class="fine">· 月度趋势：数据总览「销售额趋势」按订单创建日统计，逐月区间取回后汇总；9 月仅含 9/22 起，12 月截至 12/22。</p>
-    <p class="fine">· 货物处置：管理驾驶舱批次表 + 渔集 WMS「批次与建档」供应商性质；一件代发批次（2610-03/2611-05/2611-06）已剔除。</p>
-    <p class="fine">· 微波炉专项：渔集 WMS「货品台账」进货价/渔货价/建议售价 + 渔枢「订单管理」关键词"微波炉"350 单（成交价口径）逐笔汇总。</p>
-    <p class="fine">· 毛利率区间：总览口径 11.5%、管理驾驶舱成交口径约 16%，估算取 13%–16%。</p>
-  </section>
+  <!-- 4 未来资金预期 -->
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>未来资金预期</div>
+    <div class="funds">
+      <div class="fd">
+        <div class="h"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>采货资金（已发生）</div>
+        <div class="v">¥592,100</div>
+        <div class="row"><span>京东中标标段一</span><b>¥370,100</b></div>
+        <div class="row"><span>京东中标标段二</span><b>¥222,000</b></div>
+      </div>
+      <div class="fd">
+        <div class="h"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg>运营资金（已明确）</div>
+        <div class="v">¥52,016.74</div>
+        <div class="row"><span>房租</span><b>¥47,216.74</b></div>
+        <div class="row"><span>注册企业主体</span><b>¥4,800</b></div>
+        <div class="row tbd"><span>工资</span><b>待定</b></div>
+        <div class="row tbd"><span>企业其他费用</span><b>待定</b></div>
+      </div>
+    </div>
+    <div class="bar"><span class="b1" style="width:91.9%">采货 ¥592,100 · 91.9%</span><span class="b2" style="width:8.1%">8.1%</span></div>
+    <div class="total"><div><div class="l">已明确资金需求合计</div><div class="s">工资与企业其他费用待定，确定后追加</div></div><div class="n">¥644,116.74</div></div>
+  </div>
 
-  <footer>
-    渔货栈 OPC 供应链平台 · 经营情况汇报（数据更新版）　|　数据截止 2026-12-22<br>
-    本材料含成本、毛利、供应商及经营数据，仅限内部约谈使用，请勿外传。
-  </footer>
+  <footer>口径：渔枢「数据总览 / 管理驾驶舱」+ 渔集 WMS「批次与建档 / 动销简表」；吃货仅统计 2610-03、2611-02、2611-07、2612-01、2612-08 五个批次。<br>本材料含成本、供应商与资金数据，仅限内部约谈使用，请勿外传。</footer>
 </div>
 
 <script>
-function barChart(el, data, max, color){
-  var w=900,h=+el.getAttribute('viewBox').split(' ')[3];
-  var padL=46,padR=14,padT=14,padB=34;
-  var plotH=h-padT-padB, plotW=w-padL-padR, s='';
-  for(var i=0;i<=4;i++){
-    var y=padT+plotH*i/4;
-    s+='<line class="gl" x1="'+padL+'" y1="'+y+'" x2="'+(w-padR)+'" y2="'+y+'"/>';
-    s+='<text class="ax" x="'+(padL-6)+'" y="'+(y+3)+'" text-anchor="end">'+Math.round(max*(4-i)/4/1000)+'k</text>';
+(function(){
+  function bars(el,data,max,colors){
+    var w=+el.getAttribute('viewBox').split(' ')[2],h=+el.getAttribute('viewBox').split(' ')[3];
+    var pl=44,pr=10,pt=16,pb=26,ph=h-pt-pb,pw=w-pl-pr,s='';
+    for(var i=0;i<=4;i++){var y=pt+ph*i/4;
+      s+='<line x1="'+pl+'" y1="'+y+'" x2="'+(w-pr)+'" y2="'+y+'" stroke="#e9eef3"/>';
+      s+='<text x="'+(pl-5)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#94a3b8">'+Math.round(max*(4-i)/4/1000)+'k</text>';}
+    var gap=pw/data.length,bw=Math.min(gap*.58,56);
+    data.forEach(function(v,i){
+      var x=pl+gap*i+(gap-bw)/2,bh=ph*(v.v/max),y=pt+ph-bh;
+      s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+(v.c||colors)+'"/>';
+      s+='<text x="'+(x+bw/2)+'" y="'+(y-3)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#1f2937">'+(v.v>=10000?(v.v/10000).toFixed(1)+'w':v.v)+'</text>';
+      s+='<text x="'+(pl+gap*i+gap/2)+'" y="'+(h-7)+'" text-anchor="middle" font-size="10.5" fill="#475569">'+v.l+'</text>';
+    });
+    el.innerHTML=s;
   }
-  var n=data.length, gap=plotW/n, bw=Math.min(gap*0.68,52);
-  data.forEach(function(d,i){
-    var v=d.v, x=padL+gap*i+(gap-bw)/2, bh=plotH*(v/max), y=padT+plotH-bh;
-    s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+color+'" opacity="'+(d.hot?1:.82)+'"/>';
-    if(d.show!==false && v>0){
-      s+='<text class="bv" x="'+(x+bw/2)+'" y="'+(y-4)+'" text-anchor="middle">'+(v>=10000?(v/10000).toFixed(1)+'w':Math.round(v))+'</text>';
-    }
-    s+='<text class="bl" x="'+(x+bw/2)+'" y="'+(h-12)+'" text-anchor="middle">'+d.l+'</text>';
-  });
-  el.innerHTML=s;
-}
-barChart(document.getElementById('chartMonth'),[
-  {l:'9月',v:19842},{l:'10月',v:44889},{l:'11月',v:47833},{l:'12月*',v:97082,hot:true}
-],105000,'#284b73');
+  bars(document.getElementById('cMonth'),[
+    {l:'9月',v:19842},{l:'10月',v:44889},{l:'11月',v:47833},{l:'12月*',v:97082,c:'#c62828'}
+  ],105000,'#2f5b8a');
 
-var wv=[458,0,3306,1804,4168,403,5206,2134,1244,1436,767,685,916,1738,2065,456,3755,3867,2665,1435,2599,3188];
-var wvd=wv.map(function(v,i){var day=22+i;var lab=(day<=30?'9/'+day:'10/'+(day-30));
-  return {l:lab,v:v,hot:(v>=3700),show:(i%2===0||v>=3700)};});
-barChart(document.getElementById('chartWave'),wvd,6000,'#b23a3a');
+  var wv=[458,0,3306,1804,4168,403,5206,2134,1244,1436,767,685,916,1738,2065,456,3755,3867,2665,1435,2599,3188];
+  (function(){
+    var el=document.getElementById('cWave'),w=900,h=175,pl=44,pr=10,pt=14,pb=24,ph=h-pt-pb,pw=w-pl-pr,max=6000;
+    var step=pw/(wv.length-1),s='';
+    for(var i=0;i<=3;i++){var y=pt+ph*i/3;
+      s+='<line x1="'+pl+'" y1="'+y+'" x2="'+(w-pr)+'" y2="'+y+'" stroke="#e9eef3"/>';
+      s+='<text x="'+(pl-5)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#94a3b8">'+Math.round(max*(3-i)/3)+'</text>';}
+    var pts=wv.map(function(v,i){return (pl+step*i)+','+(pt+ph-ph*v/max);});
+    s+='<polygon points="'+pl+','+(pt+ph)+' '+pts.join(' ')+' '+(pl+step*(wv.length-1))+','+(pt+ph)+'" fill="#c62828" opacity=".08"/>';
+    s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#c62828" stroke-width="2"/>';
+    [0,6,9,16,17].forEach(function(i){
+      var x=pl+step*i,y=pt+ph-ph*wv[i]/max;
+      s+='<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="#c62828"/>';
+      var lab=(22+i<=30?'9/'+String(22+i):'10/'+String(22+i-30));
+      s+='<text x="'+x+'" y="'+(y-7)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#a51d1d">'+wv[i]+'</text>';
+      s+='<text x="'+x+'" y="'+(h-6)+'" text-anchor="middle" font-size="9" fill="#64748b">'+lab+'</text>';
+    });
+    el.innerHTML=s;
+  })();
 
-barChart(document.getElementById('chartWbl'),[
-  {l:'10月',v:1301},{l:'11月',v:11619},{l:'12月*',v:51057,hot:true}
-],55000,'#b32020');
+  (function(){
+    var el=document.getElementById('cBatch'),w=900,h=210,pl=44,pr=10,pt=18,pb=26,ph=h-pt-pb,pw=w-pl-pr,max=1500;
+    var d=[{l:'2610-03',a:890,b:318,c:214,e:144},{l:'2611-02',a:99,b:94,c:19,e:85},
+           {l:'2611-07',a:99,b:94,c:15,e:78},{l:'2612-01',a:350,b:97,c:28,e:70},
+           {l:'2612-08',a:1411,b:0,c:0,e:0}];
+    var s='';
+    for(var i=0;i<=3;i++){var y=pt+ph*i/3;
+      s+='<line x1="'+pl+'" y1="'+y+'" x2="'+(w-pr)+'" y2="'+y+'" stroke="#e9eef3"/>';
+      s+='<text x="'+(pl-5)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#94a3b8">'+Math.round(max*(3-i)/3)+'</text>';}
+    var gap=pw/5,bw=26;
+    d.forEach(function(v,i){
+      var x0=pl+gap*i+(gap-bw*4-12)/2;
+      [['建档',v.a,'#2f5b8a'],['评级',v.b,'#9fb0c4'],['可售',v.c,'#d98a1c'],['已售',v.e,'#c62828']].forEach(function(p,j){
+        var bh=ph*(p[1]/max),y=pt+ph-bh,xx=x0+j*(bw+4);
+        s+='<rect x="'+xx+'" y="'+y+'" width="'+bw+'" height="'+Math.max(bh,p[1]?1:0)+'" rx="2" fill="'+p[2]+'"/>';
+      });
+      s+='<text x="'+(pl+gap*i+gap/2)+'" y="'+(h-7)+'" text-anchor="middle" font-size="10.5" fill="#475569">'+v.l+'</text>';
+    });
+    [['建档入库','#2f5b8a'],['整备评级','#9fb0c4'],['当前可售','#d98a1c'],['销售动销','#c62828']].forEach(function(p,j){
+      var x=pl+j*100;
+      s+='<rect x="'+x+'" y="3" width="8" height="8" fill="'+p[1]+'"/><text x="'+(x+12)+'" y="10" font-size="9.5" fill="#64748b">'+p[0]+'</text>';
+    });
+    el.innerHTML=s;
+  })();
+})();
 </script>
 </body>
 </html>
