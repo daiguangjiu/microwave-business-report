@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>资金收支流水情况</title>
+<style>
+  :root{--navy:#11263e;--blue:#2f5b8a;--red:#c62828;--ink:#1f2937;--muted:#738296;--line:#e3e8ee;--bg:#f5f7fa;--gold:#d98a1c;--green:#1b8a5a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .page{max-width:960px;margin:0 auto;padding:0 20px 50px}
+  header{background:var(--navy);color:#fff;padding:26px 0 24px;margin-bottom:-18px}
+  .hd{max-width:960px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .hd h1{font-size:23px;font-weight:700;letter-spacing:.4px}
+  .hd .sub{font-size:12px;color:#9fb6d0;margin-top:3px}
+  .hd .date{font-size:12px;color:#c9d9ec;border:1px solid rgba(255,255,255,.28);border-radius:4px;padding:4px 10px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;z-index:1}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 16px;box-shadow:0 4px 14px rgba(17,38,62,.06)}
+  .kpi .top{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}
+  .kpi .top svg{width:15px;height:15px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .kpi .v{font-size:25px;font-weight:700;color:var(--navy);margin:6px 0 2px;letter-spacing:-.3px}
+  .kpi .v em{font-style:normal;font-size:13px;font-weight:600;color:var(--muted);margin-left:3px}
+  .kpi .s{font-size:11.5px;color:var(--muted)}
+  .kpi.hot .v,.kpi.hot .top svg{color:var(--red);stroke:var(--red)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:14px}
+  .ch{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:14px}
+  .ch svg{width:17px;height:17px;fill:none;stroke:var(--blue);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .ch .tag{margin-left:auto;font-size:11px;font-weight:500;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center}
+  svg.chart{width:100%;height:auto;display:block}
+  .m2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mo{border:1px solid var(--line);border-radius:8px;padding:13px 15px;background:#fcfdff}
+  .mo.big{border-color:#f0c9c9;background:#fff8f8}
+  .mo .t{font-size:12px;color:var(--muted)}
+  .mo .n{font-size:24px;font-weight:700;color:var(--navy);margin:4px 0 2px}
+  .mo.big .n{color:var(--red)}
+  .mo .d{font-size:11.5px;color:#64748b}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:10px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .sg{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fafbfd}
+  .sg.up{border-color:#f0c9c9;background:#fff8f8}
+  .sg .t{font-size:11.5px;color:var(--muted)}
+  .sg .n{font-size:22px;font-weight:700;color:var(--navy);margin:4px 0 2px}
+  .sg.up .n{color:var(--red)}
+  .sg .d{font-size:11px;color:#64748b}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .col h4{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+  .col h4 i{width:8px;height:8px;border-radius:2px;display:inline-block}
+  .li{margin-bottom:9px}
+  .li .r{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+  .li .r b{color:var(--navy)}
+  .li .bar{height:8px;border-radius:4px;background:#eef2f6;overflow:hidden}
+  .li .bar i{display:block;height:100%;border-radius:4px}
+  .party{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .pt{border:1px solid var(--line);border-radius:8px;padding:13px;background:#fcfdff}
+  .pt .t{font-size:11.5px;color:var(--muted)}
+  .pt .n{font-size:19px;font-weight:700;color:var(--navy);margin:4px 0 2px}
+  .pt .n.r{color:var(--red)}
+  .pt .d{font-size:11px;color:#64748b}
+  .pending{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .pd{border:1px solid var(--line);border-radius:8px;padding:15px;background:#fcfdff}
+  .pd .t{font-size:12px;color:var(--muted)}
+  .pd .n{font-size:24px;font-weight:700;color:var(--red);margin:4px 0 8px}
+  .pd .row{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);font-size:12px}
+  .pd .row b{color:var(--navy)}
+  .banner{background:var(--navy);color:#fff;border-radius:8px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .banner .l{font-size:12.5px;color:#a9c0dc}
+  .banner .n{font-size:25px;font-weight:700}
+  footer{text-align:center;font-size:11px;color:#94a3b8;margin-top:18px;line-height:1.8}
+  @media(max-width:700px){.kpis,.party,.seg,.m2,.cols,.pending,.grid2{grid-template-columns:1fr 1fr}.seg,.cols,.pending,.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <div><h1>资金收支流水情况</h1><div class="sub">闲鱼业务资金收支流水表 · 两本台账合并 · 含待回笼资金</div></div>
+  <div class="date">数据截至 2026-12-23</div>
+</div></header>
+
+<div class="page">
+
+  <div class="kpis">
+    <div class="kpi"><div class="top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>累计收入</div><div class="v">¥16.89<em>万</em></div><div class="s">61 笔 · 含备用金与交接</div></div>
+    <div class="kpi"><div class="top"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>累计支出</div><div class="v">¥12.50<em>万</em></div><div class="s">103 笔 · 货款与保证金为主</div></div>
+    <div class="kpi"><div class="top"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>当前账面余额</div><div class="v">¥4.39<em>万</em></div><div class="s">¥43,877.48 · 两表合计</div></div>
+    <div class="kpi hot"><div class="top"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>待回笼资金</div><div class="v">¥28.78<em>万</em></div><div class="s">在途 ¥6.62 万 + 应收货款 ¥22.17 万</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>月度收支与净流入<span class="tag">张哲斌台账 · 单位：元</span></div>
+    <div class="grid2">
+      <svg class="chart" viewBox="0 0 480 220" id="cMonth"></svg>
+      <div class="m2">
+        <div class="mo"><div class="t">11 月</div><div class="n">+¥1,676</div><div class="d">收 ¥64,996 · 支 ¥63,321<br>支出占收入 97.4%</div></div>
+        <div class="mo big"><div class="t">12 月（至 12/25）</div><div class="n">+¥5,323</div><div class="d">收 ¥26,827 · 支 ¥21,504<br>支出占收入 80.2%</div></div>
+      </div>
+    </div>
+    <div class="legend"><span>12 月净流入较 11 月 <b style="color:var(--red)">+217.6%</b>；11 月集中支付的保证金与大额货款在 12 月明显收敛</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-7"/></svg>12 月分段：由净流出转为净流入</div>
+    <div class="seg">
+      <div class="sg"><div class="t">上旬　12/1—12/10</div><div class="n">−¥1,222</div><div class="d">收 ¥10,672 · 支 ¥11,893</div></div>
+      <div class="sg"><div class="t">中旬　12/11—12/20</div><div class="n">+¥139</div><div class="d">收 ¥9,201 · 支 ¥9,062 · 转正</div></div>
+      <div class="sg up"><div class="t">下旬　12/21—12/25</div><div class="n">+¥6,406</div><div class="d">收 ¥6,955 · 支 ¥549</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>收支结构<span class="tag">按事由归类 · 与原账面逐项勾稽</span></div>
+    <div class="cols">
+      <div class="col">
+        <h4><i style="background:var(--red)"></i>收入 ¥91,823（57 笔）</h4>
+        <div class="li"><div class="r"><span>交接备用金货款</span><b>¥35,359 · 38.5%</b></div><div class="bar"><i style="width:38.5%;background:var(--red)"></i></div></div>
+        <div class="li"><div class="r"><span>拼多多店铺回款</span><b>¥20,203 · 22.0%</b></div><div class="bar"><i style="width:22%;background:#e07a3f"></i></div></div>
+        <div class="li"><div class="r"><span>闲鱼店铺回款/收款</span><b>¥18,613 · 20.3%</b></div><div class="bar"><i style="width:20.3%;background:var(--blue)"></i></div></div>
+        <div class="li"><div class="r"><span>银行卡充值转入</span><b>¥9,772 · 10.6%</b></div><div class="bar"><i style="width:10.6%;background:#9fb0c4"></i></div></div>
+        <div class="li"><div class="r"><span>退款/退货/赔偿</span><b>¥4,471 · 4.9%</b></div><div class="bar"><i style="width:4.9%;background:#9fb0c4"></i></div></div>
+        <div class="li"><div class="r"><span>垫付货款 + 零售</span><b>¥3,406 · 3.7%</b></div><div class="bar"><i style="width:3.7%;background:#9fb0c4"></i></div></div>
+        <div class="legend" style="margin-top:4px"><span>经营性回款 <b style="color:var(--navy)">¥44,193</b> · 非经营性流入 ¥47,631</span></div>
+      </div>
+      <div class="col">
+        <h4><i style="background:var(--navy)"></i>支出 ¥84,825（101 笔）</h4>
+        <div class="li"><div class="r"><span>采购货款 / 一件代发</span><b>¥45,430 · 53.6%</b></div><div class="bar"><i style="width:53.6%;background:var(--navy)"></i></div></div>
+        <div class="li"><div class="r"><span>调拨 / 提现 / 转账</span><b>¥15,438 · 18.2%</b></div><div class="bar"><i style="width:18.2%;background:#6d8fb5"></i></div></div>
+        <div class="li"><div class="r"><span>保证金 / 广告 / 会员</span><b>¥10,898 · 12.8%</b></div><div class="bar"><i style="width:12.8%;background:var(--gold)"></i></div></div>
+        <div class="li"><div class="r"><span>耗材 / 包装材料</span><b>¥6,296 · 7.4%</b></div><div class="bar"><i style="width:7.4%;background:#9fb0c4"></i></div></div>
+        <div class="li"><div class="r"><span>招待费</span><b>¥4,181 · 4.9%</b></div><div class="bar"><i style="width:4.9%;background:#9fb0c4"></i></div></div>
+        <div class="li"><div class="r"><span>运费物流 + 其他运营</span><b>¥2,583 · 3.1%</b></div><div class="bar"><i style="width:3.1%;background:#9fb0c4"></i></div></div>
+        <div class="legend" style="margin-top:4px"><span>经营性支出 <b style="color:var(--navy)">¥69,387</b> · 调拨转账 ¥15,438</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>主要往来对象</div>
+    <div class="party">
+      <div class="pt"><div class="t">闲鱼平台（两表）</div><div class="n r">¥45,698</div><div class="d">店铺回款收入</div></div>
+      <div class="pt"><div class="t">拼多多平台</div><div class="n r">+¥9,774</div><div class="d">收 ¥20,203 / 支 ¥10,430</div></div>
+      <div class="pt"><div class="t">微波炉货款（卢总+严总）</div><div class="n">¥24,370</div><div class="d">采购支出</div></div>
+      <div class="pt"><div class="t">安徽梦想电商</div><div class="n">¥29,266</div><div class="d">11/9 货款支出</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>待回笼资金<span class="tag">后续现金补充来源</span></div>
+    <div class="pending">
+      <div class="pd">
+        <div class="t">待提现 / 在途待收货（10 家店铺）</div>
+        <div class="n">¥66,154.55</div>
+        <div class="row"><span>到账款</span><b>¥19,248.00</b></div>
+        <div class="row"><span>在途待收货</span><b>¥46,906.55</b></div>
+        <div class="row"><span>金额最高</span><b>小章鱼 ¥28,749.42</b></div>
+      </div>
+      <div class="pd">
+        <div class="t">已付待结算货款</div>
+        <div class="n">¥221,669.95</div>
+        <div class="row"><span>湖南代拍京东货款（12 月）</span><b>¥98,217.45</b></div>
+        <div class="row"><span>河南代拍京东货款（9 月底）</span><b>¥89,070.00</b></div>
+        <div class="row"><span>六安 350 台微波炉货款（12 月）</span><b>¥34,382.50</b></div>
+      </div>
+    </div>
+    <div class="banner"><div class="l">潜在待回笼资金合计<br><span style="font-size:11px">账面余额 ¥43,877.48 + 待回笼 ¥287,824.50</span></div><div class="n">¥287,824.50</div></div>
+  </div>
+
+  <footer>口径：两本台账合计 164 笔，含牛磊→张哲斌内部交接备用金 ¥35,358.84；剔除后收入 ¥133,549.44、支出 ¥125,030.80、净额 ¥8,518.64。12/24—12/25 两笔为表内预记，原「分类/备注」列为空，分类按事由归类并与账面勾稽。<br>本材料含资金与供应商数据，仅限内部约谈使用，请勿外传。</footer>
+</div>
+
+<script>
+(function(){
+  var el=document.getElementById('cMonth'),w=480,h=220,pl=48,pr=10,pt=18,pb=26,ph=h-pt-pb,pw=w-pl-pr,max=70000;
+  var d=[{l:'11月',inc:64996,exp:63321,net:1676},{l:'12月*',inc:26827,exp:21504,net:5323}];
+  var s='';
+  for(var i=0;i<=4;i++){var y=pt+ph*i/4;
+    s+='<line x1="'+pl+'" y1="'+y+'" x2="'+(w-pr)+'" y2="'+y+'" stroke="#e9eef3"/>';
+    s+='<text x="'+(pl-5)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#94a3b8">'+Math.round(max*(4-i)/4/1000)+'k</text>';}
+  var gap=pw/2,bw=34;
+  d.forEach(function(v,i){
+    var x0=pl+gap*i+(gap-bw*3-14)/2;
+    [['收',v.inc,'#2f5b8a'],['支',v.exp,'#9fb0c4'],['净',v.net,'#c62828']].forEach(function(p,j){
+      var bh=ph*(p[1]/max),y=pt+ph-bh,xx=x0+j*(bw+7);
+      s+='<rect x="'+xx+'" y="'+y+'" width="'+bw+'" height="'+Math.max(bh,2)+'" rx="2" fill="'+p[2]+'"/>';
+      s+='<text x="'+(xx+bw/2)+'" y="'+(y-3)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">'+(p[1]>=10000?(p[1]/10000).toFixed(1)+'w':p[1])+'</text>';
+    });
+    s+='<text x="'+(pl+gap*i+gap/2)+'" y="'+(h-7)+'" text-anchor="middle" font-size="11" fill="#475569">'+v.l+'</text>';
+  });
+  s+='<rect x="'+pl+'" y="3" width="8" height="8" fill="#2f5b8a"/><text x="'+(pl+12)+'" y="10" font-size="9" fill="#64748b">收入</text>';
+  s+='<rect x="'+(pl+46)+'" y="3" width="8" height="8" fill="#9fb0c4"/><text x="'+(pl+58)+'" y="10" font-size="9" fill="#64748b">支出</text>';
+  s+='<rect x="'+(pl+92)+'" y="3" width="8" height="8" fill="#c62828"/><text x="'+(pl+104)+'" y="10" font-size="9" fill="#64748b">净流入</text>';
+  el.innerHTML=s;
+})();
+</script>
+</body>
+</html>
