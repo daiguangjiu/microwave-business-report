@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微波炉品类汇报</title>
+<style>
+  :root{--navy:#11263e;--blue:#2f5b8a;--red:#c62828;--ink:#1f2937;--muted:#738296;--line:#e3e8ee;--bg:#f5f7fa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .page{max-width:960px;margin:0 auto;padding:0 20px 50px}
+  header{background:var(--navy);color:#fff;padding:26px 0 24px;margin-bottom:-18px}
+  .hd{max-width:960px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .hd h1{font-size:23px;font-weight:700;letter-spacing:.5px}
+  .hd .sub{font-size:12px;color:#9fb6d0;margin-top:3px}
+  .hd .date{font-size:12px;color:#c9d9ec;border:1px solid rgba(255,255,255,.28);border-radius:4px;padding:4px 10px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;z-index:1}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 16px;box-shadow:0 4px 14px rgba(17,38,62,.06)}
+  .kpi .top{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}
+  .kpi .top svg{width:15px;height:15px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .kpi .v{font-size:25px;font-weight:700;color:var(--navy);margin:6px 0 2px;letter-spacing:-.3px}
+  .kpi .v em{font-style:normal;font-size:13px;font-weight:600;color:var(--muted);margin-left:3px}
+  .kpi .s{font-size:11.5px;color:var(--muted)}
+  .kpi.hot .v,.kpi.hot .top svg{color:var(--red);stroke:var(--red)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:14px}
+  .ch{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:14px}
+  .ch svg{width:17px;height:17px;fill:none;stroke:var(--blue);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .ch .tag{margin-left:auto;font-size:11px;font-weight:500;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+  .stack{margin-bottom:11px}
+  .stack:last-child{margin-bottom:0}
+  .sl{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px}
+  .sl b{font-weight:700;color:var(--navy)}
+  .sl span{color:var(--muted)}
+  .sb{height:16px;border-radius:3px;background:#eef2f6;display:flex;overflow:hidden}
+  .sb i{display:block;height:100%}
+  .s1{background:var(--red)} .s2{background:#e5a13c} .s3{background:#9fb0c4}
+  .legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:10px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  svg.chart{width:100%;height:auto;display:block}
+  .formula{display:flex;align-items:center;justify-content:center;gap:8px;background:#fafbfd;border:1px solid var(--line);border-radius:8px;padding:14px 8px;flex-wrap:wrap}
+  .fb{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;text-align:center;min-width:76px}
+  .fb .t{font-size:11px;color:var(--muted)}
+  .fb .n{font-size:18px;font-weight:700;color:var(--navy)}
+  .fb.net{background:var(--red);border-color:var(--red)} .fb.net .t,.fb.net .n{color:#fff}
+  .op{font-size:17px;color:var(--muted);font-weight:300}
+  .warn{background:#fff5f5;border:1px solid #f3c9c9;color:#a51d1d;border-radius:6px;padding:9px 12px;font-size:12.5px;margin-top:10px;text-align:center}
+  .roi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .rb{border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center;background:#fcfdff}
+  .rb .t{font-size:11.5px;color:var(--muted)}
+  .rb .n{font-size:23px;font-weight:700;color:var(--navy);margin:3px 0}
+  .rb .c{font-size:11px;color:var(--muted)}
+  .rb.r{border-color:#f0c9c9;background:#fff8f8} .rb.r .n{color:var(--red)}
+  .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .act{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fafbfd}
+  .act .no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:700;margin-bottom:8px}
+  .act h4{font-size:14px;color:var(--navy);margin-bottom:5px}
+  .act p{font-size:12px;color:#556478;line-height:1.55}
+  .goal{display:flex;gap:20px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:8px;padding:14px 18px;margin-top:12px;flex-wrap:wrap}
+  .goal .l{font-size:12px;color:#a9c0dc}
+  .goal .g{display:flex;gap:24px;flex-wrap:wrap}
+  .goal .g b{font-size:19px;color:#fff}
+  .goal .g span{font-size:11px;color:#a9c0dc;display:block}
+  footer{text-align:center;font-size:11px;color:#94a3b8;margin-top:18px}
+  @media(max-width:700px){.kpis,.roi,.acts,.grid2{grid-template-columns:1fr 1fr}.grid2,.acts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <div><h1>微波炉品类汇报</h1><div class="sub">三批货 · 356 单 · 12 月放量</div></div>
+  <div class="date">截至 2026-12-23</div>
+</div></header>
+
+<div class="page">
+
+  <div class="kpis">
+    <div class="kpi hot"><div class="top"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>累计成交</div><div class="v">¥6.49<em>万</em></div><div class="s">356 单 · 358 件</div></div>
+    <div class="kpi hot"><div class="top"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>累计毛利</div><div class="v">¥9,543</div><div class="s">毛利率 14.7%</div></div>
+    <div class="kpi"><div class="top"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>已出库存</div><div class="v">233<em>/561 台</em></div><div class="s">动销率 41.5%</div></div>
+    <div class="kpi"><div class="top"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-7"/></svg>12 月单量</div><div class="v">284<em>单</em></div><div class="s">10 月的 40 倍</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>月度放量<span class="tag">成交金额 / 毛利，单位：元</span></div>
+    <div class="grid2">
+      <svg class="chart" viewBox="0 0 520 220" id="c1"></svg>
+      <div>
+        <div class="stack"><div class="sl"><b>10 月</b><span>7 单 · 毛利 ¥463</span></div><div class="sb"><i class="s1" style="width:2.5%"></i><i class="s2" style="width:97.5%;background:#edf1f6"></i></div></div>
+        <div class="stack"><div class="sl"><b>11 月</b><span>65 单 · 毛利 ¥1,843</span></div><div class="sb"><i class="s1" style="width:22%"></i><i class="s2" style="width:78%;background:#edf1f6"></i></div></div>
+        <div class="stack"><div class="sl"><b>12 月*</b><span>284 单 · 毛利 ¥7,237</span></div><div class="sb"><i class="s1" style="width:100%"></i></div></div>
+        <div class="legend"><span><i class="s1"></i>成交 ¥1,301 → ¥11,619 → ¥52,023</span></div>
+        <div class="warn">12 月成交额 = 前两月总和的 <b>4.0 倍</b>；毛利额 = <b>3.1 倍</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>销售金额对应的采购成本<span class="tag">成交 ¥64,943 ↔ 采购 ¥54,529</span></div>
+    <div class="roi">
+      <div class="rb r"><div class="t">累计成交金额</div><div class="n">¥64,943</div><div class="c">356 单</div></div>
+      <div class="rb"><div class="t">对应采购成本</div><div class="n">¥54,529</div><div class="c">占成交 84.0%</div></div>
+      <div class="rb r"><div class="t">毛利</div><div class="n">¥9,543</div><div class="c">毛利率 14.7%</div></div>
+      <div class="rb"><div class="t">平台费 + 退款</div><div class="n">¥401 / 1.2万</div><div class="c">费 0.6% · 退款 18.6%</div></div>
+    </div>
+    <div class="stack" style="margin-top:14px"><div class="sl"><b>10 月</b><span>成交 ¥1,301 · 成本 ¥1,043 · 毛利 ¥463</span></div><div class="sb"><i class="s3" style="width:80.2%"></i><i class="s1" style="width:19.8%"></i></div></div>
+    <div class="stack"><div class="sl"><b>11 月</b><span>成交 ¥11,619 · 成本 ¥10,245 · 毛利 ¥1,843</span></div><div class="sb"><i class="s3" style="width:88.2%"></i><i class="s1" style="width:11.8%"></i></div></div>
+    <div class="stack"><div class="sl"><b>12 月*</b><span>成交 ¥52,023 · 成本 ¥43,241 · 毛利 ¥7,237</span></div><div class="sb"><i class="s3" style="width:83.1%"></i><i class="s1" style="width:16.9%"></i></div></div>
+    <div class="legend"><span><i class="s3"></i>采购成本占比</span><span><i class="s1"></i>毛利占比</span><span>成本每增加 ¥1 对应成交约 ¥1.19</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>三批货处置<span class="tag">561 台 · 已售 233 台</span></div>
+    <div class="stack"><div class="sl"><b>2611-02</b> 嘉定卢总 <span>110 台 · 售 85 · 77.3%</span></div><div class="sb"><i class="s1" style="width:77.3%"></i><i class="s2" style="width:17.3%"></i><i class="s3" style="width:5.4%"></i></div></div>
+    <div class="stack"><div class="sl"><b>2611-07</b> 泰州严总 <span>100 台 · 售 78 · 78.0%</span></div><div class="sb"><i class="s1" style="width:78%"></i><i class="s2" style="width:15%"></i><i class="s3" style="width:7%"></i></div></div>
+    <div class="stack"><div class="sl"><b>2612-01</b> 高总六安 <span>351 台 · 售 70 · 19.9%</span></div><div class="sb"><i class="s1" style="width:19.9%"></i><i class="s2" style="width:8%"></i><i class="s3" style="width:72.1%"></i></div></div>
+    <div class="legend"><span><i class="s1"></i>已售 233</span><span><i class="s2"></i>可售 62</span><span><i class="s3"></i>待检 265（2612-01 占 253）</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>一台赚多少<span class="tag">主力价位 ¥169</span></div>
+    <div class="formula">
+      <div class="fb"><div class="t">成交价</div><div class="n">¥169</div></div><span class="op">−</span>
+      <div class="fb"><div class="t">成本</div><div class="n">¥149</div></div><span class="op">−</span>
+      <div class="fb"><div class="t">平台费</div><div class="n">¥1</div></div><span class="op">=</span>
+      <div class="fb net"><div class="t">净落</div><div class="n">¥19</div></div>
+    </div>
+    <div class="warn">卖 ¥159 的 <b>57 单毛利 −¥1</b> · 守住 ¥169 价位、不碰 ¥159</div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-7"/></svg>12/14—22 投入产出<span class="tag">推广花费 ¥2,177.27</span></div>
+    <div class="roi">
+      <div class="rb r"><div class="t">投流 ROI（净）</div><div class="n">6.05</div><div class="c">带回 ¥13,164</div></div>
+      <div class="rb"><div class="t">投流 ROI（毛）</div><div class="n">7.66</div><div class="c">¥16,679</div></div>
+      <div class="rb r"><div class="t">整体 ROI</div><div class="n">25.86</div><div class="c">全店 ¥56,300</div></div>
+      <div class="rb"><div class="t">每笔净成交花费</div><div class="n">¥27.22</div><div class="c">80 笔净成交</div></div>
+    </div>
+    <div class="legend" style="justify-content:center;margin-top:12px;font-size:12px"><span>广告直接带回占 <b style="color:var(--navy)">23.4%</b> · 自然流占 <b style="color:var(--red)">77%</b>（¥43,136） · 推广费占销售额 <b style="color:var(--navy)">3.9%</b></span></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>1 月后：把微波炉这个类目做透</div>
+    <div class="acts">
+      <div class="act"><div class="no">1</div><h4>剩下的货全上掉</h4><p>2612-01 的 253 台待检 + 62 台可售全部上架出清，前两批尾货同步清完。</p></div>
+      <div class="act"><div class="no">2</div><h4>补深库存供应</h4><p>增加微波炉深库存货源；接最近未支付供应商的 <b>200 台</b>微波炉，先解决结算再入库上架。</p></div>
+      <div class="act"><div class="no">3</div><h4>守价 + 压退款</h4><p>守住 ¥169、不跟 ¥159；写清"随机发货"、推单前核对，把 18.6% 的退款压下来。</p></div>
+    </div>
+    <div class="goal"><div class="l">供给与 1 月预计</div><div class="g"><div><b>761 台</b><span>现有 561 + 新增 200</span></div><div><b>280–310 单</b><span>1 月订单量</span></div><div><b>¥5.2–5.8 万</b><span>1 月成交金额</span></div><div><b>¥7,000–8,500</b><span>1 月毛利</span></div></div></div>
+  </div>
+
+  <footer>* 12 月为截至 23 日中午；金额按订单成交价口径，毛利已扣 0.6% 平台费；投流数据来自 12/14—22 投放统计。</footer>
+</div>
+
+<script>
+(function(){
+  var el=document.getElementById('c1');
+  var d=[{l:'10月',sale:1301,cost:1043,profit:463},{l:'11月',sale:11619,cost:10245,profit:1843},{l:'12月*',sale:52023,cost:43241,profit:7237}];
+  var w=520,h=220,pl=38,pr=8,pt=18,pb=26,ph=h-pt-pb,pw=w-pl-pr,max=56000,s='';
+  for(var i=0;i<=4;i++){var y=pt+ph*i/4;
+    s+='<line x1="'+pl+'" y1="'+y+'" x2="'+(w-pr)+'" y2="'+y+'" stroke="#e9eef3"/>';
+    s+='<text x="'+(pl-5)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#94a3b8">'+Math.round(max*(4-i)/4/1000)+'k</text>';}
+  var gap=pw/3,bw=32;
+  d.forEach(function(v,i){
+    var x=pl+gap*i+(gap-bw*3-10)/2;
+    [['销售',v.sale,'#2f5b8a'],['成本',v.cost,'#9fb0c4'],['毛利',v.profit,'#c62828']].forEach(function(p,j){
+      var bh=ph*(p[1]/max),y=pt+ph-bh,xx=x+j*(bw+5);
+      s+='<rect x="'+xx+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="2" fill="'+p[2]+'"/>';
+      s+='<text x="'+(xx+bw/2)+'" y="'+(y-3)+'" text-anchor="middle" font-size="8.5" fill="#475569">'+(p[1]>=10000?(p[1]/10000).toFixed(1)+'w':p[1])+'</text>';
+    });
+    s+='<text x="'+(pl+gap*i+gap/2)+'" y="'+(h-7)+'" text-anchor="middle" font-size="10.5" fill="#475569">'+v.l+'</text>';
+  });
+  s+='<rect x="'+pl+'" y="3" width="8" height="8" fill="#2f5b8a"/><text x="'+(pl+12)+'" y="10" font-size="9" fill="#64748b">销售</text>';
+  s+='<rect x="'+(pl+44)+'" y="3" width="8" height="8" fill="#9fb0c4"/><text x="'+(pl+56)+'" y="10" font-size="9" fill="#64748b">成本</text>';
+  s+='<rect x="'+(pl+88)+'" y="3" width="8" height="8" fill="#c62828"/><text x="'+(pl+100)+'" y="10" font-size="9" fill="#64748b">毛利</text>';
+  el.innerHTML=s;
+})();
+</script>
+</body>
+</html>
