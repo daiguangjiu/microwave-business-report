@@ -151,6 +151,18 @@
   </div>
 
   <div class="card">
+    <div class="ch"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-7"/></svg>12 月企稳上升：放量 → 维持高位<span class="tag">12/1—12/22 逐日销售额</span></div>
+    <div class="wave">
+      <div class="wv"><div class="ph">12/1—12/8　月初盘整</div><div class="n">¥2,500</div><div class="d">日均 · 71 单 · 8 天合计 ¥2.00 万</div></div>
+      <div class="wv"><div class="ph">12/9—12/13　低位蓄力</div><div class="n">¥2,012</div><div class="d">日均 · 53 单 · 12/13 ¥1,185 为月内低点</div></div>
+      <div class="wv up"><div class="ph">12/14—12/19　放量企稳</div><div class="n">¥8,589</div><div class="d">日均 · 294 单 · 连续 6 天 5,900+，4 天破 8,000</div></div>
+      <div class="wv up"><div class="ph">12/20—12/22　高位维持</div><div class="n">¥5,163</div><div class="d">日均 · 86 单 · 未再回落至 3,000 以下</div></div>
+    </div>
+    <svg class="chart" viewBox="0 0 900 195" id="cDec" style="margin-top:12px"></svg>
+    <div class="legend"><span>12/14 起日销中枢由 ¥2,000 台阶抬升至 <b style="color:var(--red)">¥7,447</b>（近 9 天日均）；单日峰值 12/18 ¥10,343 / 62 单 · 年货节 12/25 已开启，后续向好</span></div>
+  </div>
+
+  <div class="card">
     <div class="ch"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>三个经营判断</div>
     <div class="judge">
       <div class="jd"><div class="h"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 12l4-4M3 12l4 4M21 12l-4-4M21 12l-4 4"/></svg>销售金额趋稳</div><div class="big">¥7,447<small>近 9 天日均</small></div><div class="ev">12/16–12/19 连续 4 天破 8,000；12/18 达 ¥10,646</div></div>
@@ -264,6 +276,26 @@
       s+='<text x="'+x+'" y="'+(y-7)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#a51d1d">'+wv[i]+'</text>';
       s+='<text x="'+x+'" y="'+(h-6)+'" text-anchor="middle" font-size="9" fill="#64748b">'+lab+'</text>';
     });
+    el.innerHTML=s;
+  })();
+
+  (function(){
+    var el=document.getElementById('cDec'),dv=[1451,3936,3062,1391,1423,706,1583,6445.25,1948,1413,3609,1906,1185,5927,7297,9560.55,10144,10343,8264,4318,5418,5752];
+    var w=900,h=195,pl=44,pr=10,pt=16,pb=26,ph=h-pt-pb,pw=w-pl-pr,max=11000,step=pw/dv.length,s='';
+    for(var i=0;i<=3;i++){var y=pt+ph*i/3;
+      s+='<line x1="'+pl+'" y1="'+y+'" x2="'+(w-pr)+'" y2="'+y+'" stroke="#e9eef3"/>';
+      s+='<text x="'+(pl-5)+'" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#94a3b8">'+Math.round(max*(3-i)/3/1000)+'k</text>';}
+    var avgY=pt+ph-ph*4413/max;
+    s+='<line x1="'+pl+'" y1="'+avgY+'" x2="'+(w-pr)+'" y2="'+avgY+'" stroke="#d98a1c" stroke-width="1.2" stroke-dasharray="5 4"/>';
+    s+='<text x="'+(w-pr-2)+'" y="'+(avgY-4)+'" text-anchor="end" font-size="9" fill="#b8730c">12 月日均 ¥4,413</text>';
+    dv.forEach(function(v,i){
+      var bw=Math.min(step*.66,26),x=pl+step*i+(step-bw)/2,bh=ph*v/max,y=pt+ph-bh;
+      var c=(i>=13&&i<=18)?'#c62828':(i>=19?'#e07a7a':'#9fb0c4');
+      s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="2" fill="'+c+'"/>';
+      if(i===5||i===12||i===17||i===21){s+='<text x="'+(x+bw/2)+'" y="'+(y-4)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">'+Math.round(v)+'</text>';}
+      if(i%2===0||i===21){s+='<text x="'+(x+bw/2)+'" y="'+(h-7)+'" text-anchor="middle" font-size="9" fill="#64748b">12/'+(i+1)+'</text>';}
+    });
+    s+='<rect x="'+(pl+step*13)+'" y="3" width="8" height="8" fill="#c62828"/><text x="'+(pl+step*13+12)+'" y="10" font-size="9" fill="#64748b">12/14—19 放量企稳</text>';
     el.innerHTML=s;
   })();
 
